@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard Final Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cloud-sun"></i> Weather Dashboard</h1>
+            <div class="controls">
+                <button id="themeToggle" class="toggle-button" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon"></i> Dark Mode
+                </button>
+                <button id="unitToggle" class="toggle-button" title="Toggle Celsius/Fahrenheit">
+                    &deg;F / &deg;C
+                </button>
+                <button id="refreshButton" class="toggle-button" onclick="refreshWeather()" title="Manual Refresh">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="citySearch" placeholder="Enter city name..." autocomplete="off">
+            <div id="suggestions"></div>
+        </div>
+
+        <div id="statusMessage"></div>
+        <div id="loadingIndicator">
+            <i class="fas fa-spinner fa-spin"></i> Loading data...
+        </div>
+
+        <div id="weatherDisplay" class="card"> 
+            <p style="text-align: center;">Enter a city to see the weather.</p>
+        </div>
+
+        <div class="favorite-cities card">
+            <h4><i class="fas fa-heart"></i> Favorite Cities</h4>
+            <div id="favoriteTags">
+                <p style="color: #999;">Loading favorites...</p>
+            </div>
+        </div>
+
+        <div id="forecastDisplay">
+            <h2><i class="fas fa-calendar-alt"></i> 5-Day Forecast</h2>
+            <div id="forecastGrid">
+                <p>Forecast will appear here.</p>
+            </div>
+        </div>
+        
+        <div class="card" style="margin-top: 30px; padding: 20px;">
+            <h2><i class="fas fa-chart-line"></i> Temperature Trend</h2>
+            <canvas id="tempChart" width="400" height="150"></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+    
+    <script src="app.js"></script> 
+</body>
+</html>

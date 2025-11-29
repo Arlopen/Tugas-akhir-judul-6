@@ -1,0 +1,275 @@
+:root {
+    --bg-color-light: #f0f8ff; 
+    --text-color-light: #1f2a44; 
+    --card-bg-light: #ffffff;
+    --primary-color: #008cba; 
+    --shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    --border-radius: 15px;
+}
+
+body.dark-theme {
+    --bg-color-light: #121f3d; 
+    --text-color-light: #e0f7fa;
+    --card-bg-light: #1a2c50; 
+    --primary-color: #64b5f6;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color-light);
+    color: var(--text-color-light);
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card-bg-light);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+    transition: background-color 0.4s, box-shadow 0.4s;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    margin: 0;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+.toggle-button {
+    background-color: var(--card-bg-light);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.toggle-button:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+.toggle-button:active {
+    transform: scale(0.98);
+}
+body.dark-theme .toggle-button {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.search-container {
+    margin-bottom: 30px;
+}
+#citySearch {
+    padding: 12px 18px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    width: 300px;
+    background-color: var(--card-bg-light);
+    color: var(--text-color-light);
+    box-shadow: var(--shadow);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+#citySearch:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 140, 186, 0.2);
+    outline: none;
+}
+
+#weatherDisplay {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.main-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+}
+body.dark-theme .main-info {
+    border-bottom-color: #333;
+}
+
+.temp-icon h2 {
+    font-size: 6.5em; 
+    margin: 0 20px 0 0;
+    font-weight: 300;
+    color: var(--primary-color);
+}
+
+.location-info h2 {
+    font-size: 2.8em;
+    margin: 0;
+    color: var(--text-color-light);
+}
+
+.location-info p {
+    font-size: 1.2em;
+    color: #999;
+}
+
+.details {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 10px;
+}
+
+.detail-item {
+    text-align: center;
+    padding: 10px;
+}
+
+.detail-item i {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    font-size: 1.3em;
+}
+
+.detail-item .value {
+    font-size: 1.7em;
+    font-weight: bold;
+    color: var(--text-color-light);
+}
+
+#statusMessage, #loadingIndicator {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+    display: none;
+}
+#statusMessage.error { background: #fee2e2; color: #cc0000; border: 1px solid #fca5a5;}
+#statusMessage.success { background: #d4f7e2; color: #008000; border: 1px solid #7edc9c;}
+#loadingIndicator { 
+    background-color: #e0f7fa; 
+    color: #00bcd4;
+}
+
+.favorite-cities {
+    padding: 20px;
+}
+.favorite-cities h4 {
+    color: var(--primary-color);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+.city-tag {
+    display: inline-block;
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 8px 15px;
+    border-radius: 5px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.city-tag:hover {
+    background-color: #ced4da;
+}
+body.dark-theme .city-tag {
+    background-color: #444;
+    color: #f5f5f5;
+}
+
+#forecastDisplay h2 {
+    color: var(--text-color-light);
+    margin-bottom: 15px;
+    font-size: 1.8em;
+}
+#forecastGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    padding-bottom: 10px;
+}
+
+.day-card {
+    background: var(--card-bg-light);
+    padding: 20px 10px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.2s ease, background-color 0.4s;
+    border: 1px solid #f0f0f0;
+}
+.day-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary-color);
+}
+body.dark-theme .day-card {
+    border-color: #333;
+}
+
+.day-card h4 {
+    margin-top: 0;
+    font-size: 1.3em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.temp-range {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+.temp-range .max-temp { color: #dc3545; }
+.temp-range .min-temp { color: #008cba; }
+
+#tempChart {
+    height: 300px;
+    max-height: 40vh; 
+}
+
+.favorite-controls {
+    text-align: right;
+    margin-top: -15px; 
+}
+
+.save-button, .remove-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+    margin-left: 10px;
+}
+.save-button:hover {
+    background-color: #005f79; 
+}
+.remove-button {
+    background-color: #dc3545; /
+}
+.remove-button:hover {
+    background-color: #c82333;
+}
